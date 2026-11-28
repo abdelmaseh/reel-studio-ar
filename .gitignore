@@ -14,3 +14,5 @@ template/public/interview/
 template/public/explainer/
 template/public/ad/
 template/scripts/.last-theme
+template/src/local/
+template/public/local/

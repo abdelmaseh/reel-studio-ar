@@ -7,6 +7,7 @@ import sampleEdl from './montage/sample-edl.json';
 import {Ad} from './montage/Ad';
 import {Explainer} from './montage/Explainer';
 import {StyleFrame} from './styleboard/StyleFrame';
+import {VectorAvatar} from './character/VectorAvatar';
 import {StyleCard3D} from './demo/StyleCard3D';
 import {ACTIVE_STYLE, type StyleName} from './styles';
 
@@ -22,6 +23,7 @@ export const Root: React.FC = () => (
     {(['cinematic', 'gold', 'minimal', 'pop', 'vhs', '3d'] as StyleName[]).map((s) => (
       <Composition key={s} id={`Demo-${s}`} component={DemoReel} durationInFrames={STILL_DUR} fps={FPS} width={1080} height={1920} defaultProps={{styleName: s}} />
     ))}
+    <Composition id="vector-avatar" component={VectorAvatar as any} durationInFrames={300} fps={60} width={1080} height={1920} />
     <Composition id="Demo3D" component={Demo3D} durationInFrames={DEMO3D_FRAMES} fps={FPS} width={1080} height={1920} />
     <Composition id="Montage" component={Montage} durationInFrames={Math.round(edlSeconds(sampleEdl as any) * FPS)} fps={FPS} width={1080} height={1920}
       defaultProps={{edl: sampleEdl} as MontageProps}

@@ -212,6 +212,18 @@ node scripts/qa-gate.mjs out.mp4 --fps 60 --max-mb 14
 
 <div dir="rtl">
 
+## 🧑‍🎨 ستايل جديد: إلستريشن فيكتور | Vector avatar
+
+شخصية فيكتور بخط رفيع وتظليل ناعم على خلفية زرقا متدرجة مع جريد خفيف، وعنوان أبيض كبير وأيقونة عايمة. البورتريه والنص طبقتين منفصلتين، وتقدر تحط صورتك بدل الشخصية البديلة. التفاصيل في [docs/vector-avatar.md](docs/vector-avatar.md).
+
+<img src="docs/img/style-vector-avatar.jpg" alt="إلستريشن فيكتور" width="220">
+
+</div>
+
+---
+
+<div dir="rtl">
+
 ## 🆕 التحديث الجديد | What's new: Montage toolkit, 3D B-roll, subject isolation, style pack
 
 </div>
