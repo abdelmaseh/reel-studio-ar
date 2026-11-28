@@ -212,6 +212,16 @@ node scripts/qa-gate.mjs out.mp4 --fps 60 --max-mb 14
 
 <div dir="rtl">
 
+## 🌌 ستايل جديد: كينتيك دارك | Kinetic dark
+
+<div align="center">
+<img src="docs/img/style-kinetic-dark.jpg" width="220" alt="kinetic-dark style">
+</div>
+
+خلفية كحلي شبه أسود بتوهج بنفسجي/وردي، عناوين تقيلة بتنزل كلمة كلمة، كابشن في كبسولة غامقة، وشخصية بتوهج. التفاصيل والاستخدام في [`docs/kinetic-dark.md`](docs/kinetic-dark.md).
+
+---
+
 ## 🧑‍🎨 ستايل جديد: إلستريشن فيكتور | Vector avatar
 
 شخصية فيكتور بخط رفيع وتظليل ناعم على خلفية زرقا متدرجة مع جريد خفيف، وعنوان أبيض كبير وأيقونة عايمة. البورتريه والنص طبقتين منفصلتين، وتقدر تحط صورتك بدل الشخصية البديلة. التفاصيل في [docs/vector-avatar.md](docs/vector-avatar.md).

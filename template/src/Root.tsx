@@ -8,6 +8,8 @@ import {Ad} from './montage/Ad';
 import {Explainer} from './montage/Explainer';
 import {StyleFrame} from './styleboard/StyleFrame';
 import {VectorAvatar} from './character/VectorAvatar';
+import {Fonts} from './fonts';
+import {StyleCardKD, StyleDemoKD} from './kit/KineticDark';
 import {StyleCard3D} from './demo/StyleCard3D';
 import {ACTIVE_STYLE, type StyleName} from './styles';
 
@@ -34,6 +36,8 @@ export const Root: React.FC = () => (
     <Composition id="Ad" component={Ad as any} durationInFrames={1863} fps={30} width={1080} height={1920} defaultProps={{beats: [], captions: [], audio: "", total: 48} as any} />
     <Composition id="Explainer" component={Explainer as any} durationInFrames={750} fps={30} width={1080} height={1920} defaultProps={{beats: [], captions: [], audio: "", total: 25} as any} />
     <Composition id="StyleFrame" component={StyleFrame} durationInFrames={1} fps={FPS} width={1080} height={1920} defaultProps={{id: '1'}} />
+    <Composition id="style-card-kinetic-dark" component={() => <><Fonts /><StyleCardKD /></>} durationInFrames={1} fps={60} width={1080} height={1920} />
+    <Composition id="style-demo-kinetic-dark" component={() => <><Fonts /><StyleDemoKD /></>} durationInFrames={1} fps={60} width={1080} height={1920} />
     <Composition id="StyleCard3D" component={StyleCard3D} durationInFrames={1} fps={FPS} width={1080} height={1920} />
   </>
 );
