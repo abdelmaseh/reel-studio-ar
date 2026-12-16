@@ -235,23 +235,21 @@ export const Headline: React.FC<{
           const lit = w.accent || w.marker;
           return (
             <span key={i} style={{position: 'relative', display: 'inline-block', opacity: clamp(e * 1.6), transform: `translateY(${(1 - e) * 16}px)`}}>
-              {w.marker ? (
-                <span
-                  style={{
-                    position: 'absolute',
-                    right: -6,
-                    left: -6,
-                    bottom: size * 0.22,
-                    height: size * 0.6,
-                    borderRadius: 10,
-                    background: p.accent,
-                    transform: `scaleX(${clamp((t - at - 0.18 - i * stagger) / 0.35)}) skewX(-2deg)`,
-                    transformOrigin: 'right center',
-                    zIndex: 0,
-                  }}
-                />
-              ) : null}
-              <span style={{position: 'relative', zIndex: 1, color: lit ? (w.marker ? '#0B1220' : p.accent) : p.ink}}>{w.t}</span>
+              <span
+                style={{
+                  position: 'relative',
+                  zIndex: 1,
+                  color: lit ? (w.marker ? '#0B1220' : p.accent) : p.ink,
+                  padding: w.marker ? '0 0.16em' : undefined,
+                  borderRadius: w.marker ? 12 : undefined,
+                  backgroundImage: w.marker ? `linear-gradient(${p.accent},${p.accent})` : undefined,
+                  backgroundRepeat: 'no-repeat',
+                  backgroundSize: w.marker ? `${clamp((t - at - 0.18 - i * stagger) / 0.35) * 100}% 72%` : undefined,
+                  backgroundPosition: w.marker ? 'right center' : undefined,
+                }}
+              >
+                {w.t}
+              </span>
             </span>
           );
         })}
@@ -730,11 +728,14 @@ export const PhoneMock: React.FC<{t: number; at?: number; w?: number; src?: stri
         <div style={{position: 'absolute', top: w * 0.06, left: '50%', transform: 'translateX(-50%)', width: w * 0.3, height: w * 0.045, borderRadius: 999, background: '#05080f', zIndex: 2}} />
         <div style={{width: '100%', height: '100%', borderRadius: w * 0.11, overflow: 'hidden', background: '#111a2b', position: 'relative'}}>
           {src ? <Img src={staticFile(src)} style={{width: '100%', height: '100%', objectFit: 'cover'}} /> : (
-            <div style={{padding: 16, display: 'flex', flexDirection: 'column', gap: 10, height: '100%'}}>
-              <div style={{height: '42%', borderRadius: 12, background: `linear-gradient(150deg, ${accent}33, rgba(255,255,255,0.06))`}} />
-              <div style={{width: '82%', height: 10, borderRadius: 5, background: 'rgba(255,255,255,0.22)'}} />
-              <div style={{width: '64%', height: 10, borderRadius: 5, background: 'rgba(255,255,255,0.16)'}} />
-              <div style={{marginTop: 'auto', height: 30, borderRadius: 999, background: accent, opacity: 0.9}} />
+            <div style={{padding: 14, display: 'flex', flexDirection: 'column', gap: 10, height: '100%', background: 'linear-gradient(165deg, #16233b 0%, #0a101e 100%)'}}>
+              <div style={{background: '#fff', borderRadius: 12, padding: '8px 10px', display: 'flex', justifyContent: 'center'}}>
+                <Img src={staticFile('demo/brand-logo.jpg')} style={{width: '58%', display: 'block'}} />
+              </div>
+              <div style={{width: '88%', height: 14, borderRadius: 6, background: accent, opacity: 0.95}} />
+              <div style={{width: '70%', height: 10, borderRadius: 5, background: 'rgba(255,255,255,0.28)'}} />
+              <div style={{width: '54%', height: 10, borderRadius: 5, background: 'rgba(255,255,255,0.18)'}} />
+              <div style={{marginTop: 'auto', height: 26, borderRadius: 999, background: accent, opacity: 0.92}} />
             </div>
           )}
         </div>
@@ -745,14 +746,15 @@ export const PhoneMock: React.FC<{t: number; at?: number; w?: number; src?: stri
 };
 
 /** the screen prop: the real LED panel photo, framed as a lit sign */
-export const ScreenProp: React.FC<{t: number; at?: number; w?: number; src: string; label?: string}> = ({t, at = 0, w = 420, src, label}) => {
+export const ScreenProp: React.FC<{t: number; at?: number; w?: number; h?: number; src: string; label?: string}> = ({t, at = 0, w = 420, h, src, label}) => {
+  const hh = h ?? Math.round(w * 1.35);
   const {fps} = useVideoConfig();
   const e = enter(t, at + 0.1, fps, 120, 15);
   const glow = 0.5 + 0.5 * Math.sin(t * 2);
   return (
     <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 18, opacity: clamp(e * 1.6), transform: `translateY(${(1 - e) * 40}px) scale(${0.94 + 0.06 * e})`}}>
-      <div style={{width: w, borderRadius: 22, overflow: 'hidden', border: '3px solid rgba(255,255,255,0.16)', boxShadow: `0 30px 70px rgba(0,0,0,0.55), 0 0 ${30 + glow * 40}px rgba(34,211,238,0.25)`}}>
-        <Img src={staticFile(src)} style={{width: '100%', display: 'block'}} />
+      <div style={{width: w, height: hh, borderRadius: 22, overflow: 'hidden', border: '3px solid rgba(255,255,255,0.16)', boxShadow: `0 30px 70px rgba(0,0,0,0.55), 0 0 ${30 + glow * 40}px rgba(34,211,238,0.25)`}}>
+        <Img src={staticFile(src)} style={{width: '100%', height: '100%', objectFit: 'cover', display: 'block'}} />
       </div>
       {label ? <div style={{padding: '10px 22px', borderRadius: 999, background: 'rgba(10,16,30,0.8)', border: '2px solid rgba(34,211,238,0.55)', color: '#DCF6FF', fontFamily: ARABIC_FONT, fontFeatureSettings: ARABIC_FEATURES, fontWeight: 800, fontSize: 30}}>{label}</div> : null}
     </div>
