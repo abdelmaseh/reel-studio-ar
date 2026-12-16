@@ -36,6 +36,7 @@ Pick by what the viewer needs to do in the first 2 seconds. One style per reel; 
 | 8 | Hook + progress bar | Any reel that needs to hold to the end | A question in the first 2 seconds, a bar that fills until the payoff | StyleFrame `8` |
 | 9 | 3D callouts | Numbers, headlines, chips on top of footage | Callouts in the top band, never over the face | `Broll3D` |
 | 10 | Cinematic grade | Brand and mood pieces | Teal-orange grade, vignette, grain; `grade: 'cinematic'` in Montage | StyleFrame `10` |
+| 15 | شرح (tutorial) | فيديوهات تعليمية، شرح أداة، إعلان فيه فووتاج + كابشن | كارت ميديا فوق، كابشن عربي تحته، شريط تقدم ثانية بثانية، وكلمة واحدة مضيئة | `tutorial` أو `tutorial-paper`، ومحرك المشاهد في `src/tutorial/TutorialAd.tsx` |
 
 Text behind subject is a Montage feature, not a StyleFrame: cut the person out with `scripts/subject_matte.py` and use the clip field `behind`.
 

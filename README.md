@@ -234,6 +234,13 @@ node scripts/qa-gate.mjs out.mp4 --fps 60 --max-mb 14
 
 <div dir="rtl">
 
+
+## 🎓 ستايل جديد: شرح | Tutorial
+
+<img src="docs/img/style-tutorial.jpg" width="220" alt="tutorial style"> <img src="docs/img/style-tutorial-paper.jpg" width="220" alt="tutorial paper style">
+
+لوك الشرح: كانفس كحلي (أو كريمي) فيه كارت ميديا جوه نافذة براوزر، نوتة صوتية بشكل واتساب، عنوان عربي فيه كلمة مضيئة، وشريط تقدم ثانية بثانية تحت كل حاجة، وبيل الدومين في الآخر. اتبنى من تلات مراجع بعتها صهيب (ريلين + درس أفقي) واتحللوا فريم فريم. الكومبوزيشن `tutorial` هو الديمو، و`tutorial-ad` هو السلوت اللي بيتحط فيه إعلان حقيقي (مشاهد + كابشن + تعليق صوتي + كارت براند). التفاصيل: `docs/tutorial.md`.
+
 ## 🆕 التحديث الجديد | What's new: Montage toolkit, 3D B-roll, subject isolation, style pack
 
 </div>

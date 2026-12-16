@@ -3,7 +3,7 @@
 // these five presets are our own, tuned for Arabic ad reels.
 import type {CaptionWord} from './captions/TajawalCaptions';
 
-export type StyleName = 'cinematic' | 'gold' | 'minimal' | 'pop' | 'vhs' | '3d';
+export type StyleName = 'cinematic' | 'gold' | 'minimal' | 'pop' | 'vhs' | '3d' | 'tutorial';
 
 export type ReelStyle = {
   /** one-line Arabic description for the runbook */
@@ -123,6 +123,21 @@ export const STYLES: Record<StyleName, ReelStyle> = {
     grain: 0.12,
     vignette: 0.55,
     sfx: {impact: 'glitch_1', whoosh: 'whoosh_fast_2', sting: 'glitch_2', note: 'جليتش وتشويش — التقطيع نفسه جزء من الشكل'},
+  },
+  tutorial: {
+    ar: 'شرح (توتوريال) — كروت شاشة جوه براوزر، نوتة صوتية، شريط تقدم ثانية بثانية، عنوان فيها كلمة مضيئة، وبيل الدومين',
+    bg1: 'radial-gradient(120% 90% at 50% 12%, #16233b 0%, #0a101e 72%)',
+    bg2: 'linear-gradient(180deg, #f5f2e9 0%, #efece2 100%)',
+    accent: '#FFC72C',
+    accent2: '#22D3EE',
+    cardBg: 'rgba(11,17,30,0.72)',
+    cardBorder: 'rgba(255,255,255,0.12)',
+    cardSub: 'rgba(226,235,255,0.62)',
+    captions: {color: '#F2F6FF', activeColor: '#FFC72C', dimColor: 'rgba(226,235,255,0.45)', activePill: 'rgba(10,16,30,0.85)', kashida: 0},
+    transition: 'zoom-through',
+    grain: 0.02,
+    vignette: 0.22,
+    sfx: {impact: 'ding_1', whoosh: 'whoosh_air_2', sting: 'ding_2', note: 'دينجز نضيفة على دخول كل كارت، مفيش ضربات تقيلة — الشرح هادي'},
   },
 };
 

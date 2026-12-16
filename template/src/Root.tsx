@@ -11,6 +11,8 @@ import {VectorAvatar} from './character/VectorAvatar';
 import {Fonts} from './fonts';
 import {StyleCardKD, StyleDemoKD} from './kit/KineticDark';
 import {StyleCard3D} from './demo/StyleCard3D';
+import {StyleCardTutorial, StyleCardTutorialPaper, StyleDemoTutorial, TutorialReel} from './tutorial/TutorialReel';
+import {TutorialAd} from './tutorial/TutorialAd';
 import {ACTIVE_STYLE, type StyleName} from './styles';
 
 // Studio contract: 1080x1920 vertical. Comp fps is 50; the delivery encode conforms
@@ -39,5 +41,18 @@ export const Root: React.FC = () => (
     <Composition id="style-card-kinetic-dark" component={() => <><Fonts /><StyleCardKD /></>} durationInFrames={1} fps={60} width={1080} height={1920} />
     <Composition id="style-demo-kinetic-dark" component={() => <><Fonts /><StyleDemoKD /></>} durationInFrames={1} fps={60} width={1080} height={1920} />
     <Composition id="StyleCard3D" component={StyleCard3D} durationInFrames={1} fps={FPS} width={1080} height={1920} />
+    {/* style 15 — tutorial (شرح): lesson/explainer language, 30fps like the references it was rebuilt from */}
+    <Composition id="tutorial" component={TutorialReel} durationInFrames={720} fps={30} width={1080} height={1920}
+      defaultProps={{variant: 'night'} as any} />
+    <Composition id="tutorial-paper" component={TutorialReel} durationInFrames={720} fps={30} width={1080} height={1920}
+      defaultProps={{variant: 'paper'} as any} />
+    {/* the ad slot: fill scenes[] with the client's photos/clips, one caption + voiceover line each, and the brand end card.
+        It ships empty on purpose so a real ad is assembled from props, not from this file. */}
+    <Composition id="tutorial-ad" component={TutorialAd} durationInFrames={750} fps={30} width={1080} height={1920}
+      defaultProps={{variant: 'night', scenes: [], end: undefined} as any}
+      calculateMetadata={({props}) => ({durationInFrames: Math.max(1, Math.round(((props.scenes ?? []) as any[]).reduce((a: number, s: any) => a + (s.dur ?? 0), 0) * 30) + Math.round(((props as any).end ? ((props as any).endDur ?? 4) : 0) * 30))})} />
+    <Composition id="style-card-tutorial" component={StyleCardTutorial} durationInFrames={1} fps={30} width={1080} height={1920} />
+    <Composition id="style-demo-tutorial" component={StyleDemoTutorial} durationInFrames={1} fps={30} width={1080} height={1920} />
+    <Composition id="style-card-tutorial-paper" component={StyleCardTutorialPaper} durationInFrames={1} fps={30} width={1080} height={1920} />
   </>
 );
