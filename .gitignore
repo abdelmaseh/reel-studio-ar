@@ -16,3 +16,7 @@ template/public/ad/
 template/scripts/.last-theme
 template/src/local/
 template/public/local/
+
+# client assets are local-only: brand logo is ours to ship, client site/street photos are not
+template/public/demo/*
+!template/public/demo/brand-logo.jpg

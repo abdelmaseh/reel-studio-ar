@@ -54,7 +54,6 @@ const COMPARE_SCENE: Scene = {
   kind: 'compare',
   phoneLabel: 'شخص واحد',
   screenLabel: 'ناس كتير في نفس الوقت',
-  screenSrc: 'demo/site-screen.jpg',
   caption: [{t: 'إعلانك'}, {t: 'قدام'}, {t: 'ناس'}, {t: 'كتير', marker: true}],
 };
 
