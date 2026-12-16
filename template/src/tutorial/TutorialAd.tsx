@@ -5,6 +5,7 @@
 import React from 'react';
 import {AbsoluteFill, Audio, Img, OffthreadVideo, Sequence, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {
+  AvatarRing,
   Browser,
   CtaPill,
   Headline,
@@ -84,7 +85,9 @@ const SceneBody: React.FC<{scene: Scene; t: number; variant: Variant}> = ({scene
   if (kind === 'voice') {
     return (
       <>
-        <VoiceNote t={t} at={0} top={520} name={scene.voice?.name} handle={scene.voice?.handle} sub={scene.voice?.sub} seconds={scene.voice?.seconds ?? 8} avatar={scene.voice?.avatar} />
+        {/* the big presenter circle the reference opens on, then the note drops under it */}
+        {scene.voice?.avatar ? <AvatarRing t={t} at={0} top={230} size={280} src={scene.voice.avatar} variant={variant} /> : null}
+        <VoiceNote t={t} at={0.15} top={scene.voice?.avatar ? 560 : 520} name={scene.voice?.name} handle={scene.voice?.handle} sub={scene.voice?.sub} seconds={scene.voice?.seconds ?? 8} avatar={scene.voice?.avatar} />
         {caption.length ? <Headline t={t} at={0.25} top={1275} size={58} variant={variant} words={caption} /> : null}
       </>
     );
@@ -155,7 +158,7 @@ export const TutorialEndCard: React.FC<{t: number; end: EndCard; variant: Varian
       {end.number ? (
         <div style={{position: 'absolute', top: 960, left: 0, right: 0, textAlign: 'center', color: p.accent, fontFamily: 'Inter, Helvetica, Arial, sans-serif', fontWeight: 800, fontSize: 58, direction: 'ltr'}}>{end.number}</div>
       ) : null}
-      {end.cta ? <CtaPill t={t} at={0.15} top={1280} label={end.cta} domain={end.domain ?? 'studio.example'} variant={variant} /> : null}
+      {end.cta ? <CtaPill t={t} at={0.15} top={1400} label={end.cta} domain={end.domain ?? 'studio.example'} variant={variant} /> : null}
     </>
   );
 };

@@ -314,7 +314,7 @@ export const VoiceNote: React.FC<{
                 {name}
                 <span style={{color: 'rgba(207,247,225,0.75)', fontWeight: 600, fontSize: 30}}>• {handle}</span>
               </div>
-              <div style={{color: 'rgba(207,247,225,0.62)', fontWeight: 500, fontSize: 28}}>{sub}</div>
+              {sub && sub !== handle ? <div style={{color: 'rgba(207,247,225,0.62)', fontWeight: 500, fontSize: 28}}>{sub}</div> : null}
             </div>
           </div>
           <div

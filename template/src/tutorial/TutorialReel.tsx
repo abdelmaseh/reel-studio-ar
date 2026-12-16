@@ -28,7 +28,7 @@ const DEMO_SCENES: Scene[] = [
   {
     dur: 5,
     kind: 'voice',
-    voice: {name: 'عميل', handle: 'رسالة حقيقية', sub: 'رسالة صوتية حقيقية', seconds: 8},
+    voice: {name: 'عميل', handle: 'رسالة حقيقية', seconds: 8},
     caption: [{t: 'اسمع', accent: true}, {t: 'الرسالة'}, {t: 'دي'}, {t: 'الأول'}],
   },
   {
@@ -49,7 +49,7 @@ const DEMO_SCENES: Scene[] = [
   },
 ];
 
-const DEMO_END: EndCard = {avatar: 'avatar/placeholder.jpg', brand: 'استوديو', line: 'ريل بجودة عالية', cta: 'التفاصيل هنا', domain: 'studio.example'};
+const DEMO_END: EndCard = {brand: 'استوديو', line: 'ريل بجودة عالية', cta: 'التفاصيل هنا', domain: 'studio.example'};
 
 export type TutorialProps = {variant?: Variant};
 
