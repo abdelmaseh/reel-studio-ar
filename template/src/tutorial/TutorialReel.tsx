@@ -49,7 +49,7 @@ const DEMO_SCENES: Scene[] = [
   },
 ];
 
-const DEMO_END: EndCard = {brand: 'استوديو', line: 'ريل بجودة عالية', cta: 'التفاصيل هنا', domain: 'studio.example'};
+const DEMO_END: EndCard = {logo: 'demo/brand-logo.jpg', line: 'أول شاشة إعلانات في طما', number: '01015226401', cta: 'التفاصيل هنا', domain: 'eshaar.example'};
 
 export type TutorialProps = {variant?: Variant};
 

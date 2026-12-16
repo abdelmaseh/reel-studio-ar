@@ -143,14 +143,14 @@ export const TutorialEndCard: React.FC<{t: number; end: EndCard; variant: Varian
         </div>
       ) : null}
       {end.logo ? (
-        <div style={{position: 'absolute', top: 420, left: 0, right: 0, display: 'flex', justifyContent: 'center'}}>
-          <div style={{background: '#FFFFFF', borderRadius: 28, padding: '26px 34px', boxShadow: '0 30px 70px rgba(0,0,0,0.45)'}}>
-            <Img src={staticFile(end.logo)} style={{width: 420, display: 'block'}} />
+        <div style={{position: 'absolute', top: 300, left: 0, right: 0, display: 'flex', justifyContent: 'center'}}>
+          <div style={{background: '#FFFFFF', borderRadius: 28, padding: '22px 28px', boxShadow: '0 30px 70px rgba(0,0,0,0.45)'}}>
+            <Img src={staticFile(end.logo)} style={{width: 340, display: 'block'}} />
           </div>
         </div>
       ) : null}
       {end.brand ? (
-        <div style={{position: 'absolute', top: 800, left: 0, right: 0, textAlign: 'center', color: p.ink, fontFamily: "'Cairo', 'Tajawal', sans-serif", fontWeight: 900, fontSize: 64}}>{end.brand}</div>
+        <div style={{position: 'absolute', top: 870, left: 0, right: 0, textAlign: 'center', color: p.ink, fontFamily: "'Cairo', 'Tajawal', sans-serif", fontWeight: 900, fontSize: 64}}>{end.brand}</div>
       ) : null}
       {end.line ? (
         <div style={{position: 'absolute', top: 890, left: 0, right: 0, textAlign: 'center', color: p.dim, fontFamily: "'Cairo', 'Tajawal', sans-serif", fontWeight: 700, fontSize: 40}}>{end.line}</div>
