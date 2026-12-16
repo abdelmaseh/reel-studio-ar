@@ -49,6 +49,15 @@ const DEMO_SCENES: Scene[] = [
   },
 ];
 
+const COMPARE_SCENE: Scene = {
+  dur: 5,
+  kind: 'compare',
+  phoneLabel: 'شخص واحد',
+  screenLabel: 'ناس كتير في نفس الوقت',
+  screenSrc: 'demo/site-screen.jpg',
+  caption: [{t: 'إعلانك'}, {t: 'قدام'}, {t: 'ناس'}, {t: 'كتير', marker: true}],
+};
+
 const DEMO_END: EndCard = {logo: 'demo/brand-logo.jpg', line: 'أول شاشة إعلانات في طما', number: '01015226401', cta: 'التفاصيل هنا', domain: 'eshaar.example'};
 
 export type TutorialProps = {variant?: Variant};

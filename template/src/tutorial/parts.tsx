@@ -718,3 +718,43 @@ export const useT = () => {
 };
 
 export {clamp, interpolate};
+
+/** phone mockup: an ad playing on one person's phone, drawn in the style's own vocabulary */
+export const PhoneMock: React.FC<{t: number; at?: number; w?: number; src?: string; label?: string; accent?: string}> = ({t, at = 0, w = 320, src, label, accent = '#FFC72C'}) => {
+  const {fps} = useVideoConfig();
+  const e = enter(t, at, fps, 130, 15);
+  const h = w * 2.06;
+  return (
+    <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 18, opacity: clamp(e * 1.6), transform: `translateY(${(1 - e) * 40}px) scale(${0.94 + 0.06 * e})`}}>
+      <div style={{width: w, height: h, borderRadius: w * 0.16, background: '#0B1220', border: '3px solid rgba(255,255,255,0.18)', boxShadow: '0 30px 60px rgba(0,0,0,0.5)', padding: w * 0.045, position: 'relative', overflow: 'hidden'}}>
+        <div style={{position: 'absolute', top: w * 0.06, left: '50%', transform: 'translateX(-50%)', width: w * 0.3, height: w * 0.045, borderRadius: 999, background: '#05080f', zIndex: 2}} />
+        <div style={{width: '100%', height: '100%', borderRadius: w * 0.11, overflow: 'hidden', background: '#111a2b', position: 'relative'}}>
+          {src ? <Img src={staticFile(src)} style={{width: '100%', height: '100%', objectFit: 'cover'}} /> : (
+            <div style={{padding: 16, display: 'flex', flexDirection: 'column', gap: 10, height: '100%'}}>
+              <div style={{height: '42%', borderRadius: 12, background: `linear-gradient(150deg, ${accent}33, rgba(255,255,255,0.06))`}} />
+              <div style={{width: '82%', height: 10, borderRadius: 5, background: 'rgba(255,255,255,0.22)'}} />
+              <div style={{width: '64%', height: 10, borderRadius: 5, background: 'rgba(255,255,255,0.16)'}} />
+              <div style={{marginTop: 'auto', height: 30, borderRadius: 999, background: accent, opacity: 0.9}} />
+            </div>
+          )}
+        </div>
+      </div>
+      {label ? <div style={{padding: '10px 22px', borderRadius: 999, background: 'rgba(10,16,30,0.8)', border: '2px solid rgba(255,255,255,0.18)', color: '#F2F6FF', fontFamily: ARABIC_FONT, fontFeatureSettings: ARABIC_FEATURES, fontWeight: 800, fontSize: 30}}>{label}</div> : null}
+    </div>
+  );
+};
+
+/** the screen prop: the real LED panel photo, framed as a lit sign */
+export const ScreenProp: React.FC<{t: number; at?: number; w?: number; src: string; label?: string}> = ({t, at = 0, w = 420, src, label}) => {
+  const {fps} = useVideoConfig();
+  const e = enter(t, at + 0.1, fps, 120, 15);
+  const glow = 0.5 + 0.5 * Math.sin(t * 2);
+  return (
+    <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 18, opacity: clamp(e * 1.6), transform: `translateY(${(1 - e) * 40}px) scale(${0.94 + 0.06 * e})`}}>
+      <div style={{width: w, borderRadius: 22, overflow: 'hidden', border: '3px solid rgba(255,255,255,0.16)', boxShadow: `0 30px 70px rgba(0,0,0,0.55), 0 0 ${30 + glow * 40}px rgba(34,211,238,0.25)`}}>
+        <Img src={staticFile(src)} style={{width: '100%', display: 'block'}} />
+      </div>
+      {label ? <div style={{padding: '10px 22px', borderRadius: 999, background: 'rgba(10,16,30,0.8)', border: '2px solid rgba(34,211,238,0.55)', color: '#DCF6FF', fontFamily: ARABIC_FONT, fontFeatureSettings: ARABIC_FEATURES, fontWeight: 800, fontSize: 30}}>{label}</div> : null}
+    </div>
+  );
+};

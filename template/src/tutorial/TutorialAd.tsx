@@ -3,10 +3,13 @@
 // a per-second meter under everything, then a brand end card. This file is the part that makes the style
 // able to carry a real client ad: N scenes, each with its own footage/photo, caption and voiceover line.
 import React from 'react';
+import {ARABIC_FONT, ARABIC_FEATURES} from '../fonts';
 import {AbsoluteFill, Audio, Img, OffthreadVideo, Sequence, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {
   AvatarRing,
   Browser,
+  PhoneMock,
+  ScreenProp,
   CtaPill,
   Headline,
   NumberedRows,
@@ -28,7 +31,7 @@ export type Media = {kind: 'image' | 'video'; src: string; startFrom?: number};
 export type Scene = {
   /** seconds this scene holds */
   dur: number;
-  kind?: 'media' | 'voice' | 'steps' | 'statement';
+  kind?: 'media' | 'voice' | 'steps' | 'statement' | 'compare';
   /** on-screen Arabic caption (one line per scene) */
   caption?: HWord[];
   /** small pill above the card */
@@ -44,6 +47,11 @@ export type Scene = {
   // steps scene
   rows?: string[];
   active?: number;
+  // compare scene: one phone against the real screen
+  phoneLabel?: string;
+  screenLabel?: string;
+  screenSrc?: string;
+  phoneSrc?: string;
 };
 
 export type EndCard = {
@@ -100,6 +108,19 @@ const SceneBody: React.FC<{scene: Scene; t: number; variant: Variant}> = ({scene
           <NumberedRows t={t} at={0.15} rows={scene.rows ?? ['التخطيط', 'التقييم', 'التقديم']} active={scene.active ?? 1} variant={variant} />
         </UiCard>
         {caption.length ? <Headline t={t} at={0.2} top={1275} size={58} variant={variant} words={caption} /> : null}
+      </>
+    );
+  }
+
+  if (kind === 'compare') {
+    return (
+      <>
+        <div style={{position: 'absolute', top: 330, left: 0, right: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 34}}>
+          <PhoneMock t={t} at={0} w={300} src={scene.phoneSrc} label={scene.phoneLabel} />
+          <div style={{fontFamily: ARABIC_FONT, fontWeight: 900, fontSize: 54, color: PALETTE[variant].accent, opacity: 0.9}}>≠</div>
+          {scene.screenSrc ? <ScreenProp t={t} at={0.1} w={400} src={scene.screenSrc} label={scene.screenLabel} /> : null}
+        </div>
+        {caption.length ? <Headline t={t} at={0.25} top={1275} size={58} variant={variant} words={caption} /> : null}
       </>
     );
   }
